@@ -1,0 +1,29 @@
+debug = false
+
+[startup]
+set_volume = false
+set_default = false
+
+[audio]
+move_streams = true
+
+[default]
+alias = "USB Audio"
+pattern = "USB Audio Pro 2"
+volume = 65
+mute = false
+
+[[devices]]
+alias = "Sony XM5"
+pattern = "WH-1000XM5"
+volume = 80
+mute = false
+
+[[devices]]
+alias = "Sony XM3"
+pattern = "WH-1000XM3"
+volume = 75
+
+[[devices]]
+alias = "Audio-Technica"
+pattern = "ATH-HL7BT"

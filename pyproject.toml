@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bluetooth-auto-switch"
+version = "0.1.0"
+description = "Auto-switch audio between USB and Bluetooth devices"
+requires-python = ">=3.12"
+dependencies = [
+    "dbus-next>=0.2.3",
+    "pulsectl>=23.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=24.0.0",
+    "isort>=5.13.0",
+    "pylint>=3.0.0",
+    "pytest>=8.0.0",
+]
+build = [
+    "nuitka>=2.0.0",
+    "ordered-set>=4.0.0",
+    "zstandard>=0.22.0",
+]
+
+[project.scripts]
+bluetooth-auto-switch = "bluetooth_auto_switch.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 88
+target-version = ["py312", "py313", "py314"]
+extend-exclude = ".bluetooth-auto-switch"
+
+[tool.isort]
+profile = "black"
+line_length = 88
+known_first_party = ["bluetooth_auto_switch"]
+skip = [".bluetooth-auto-switch"]
+
+[tool.pylint.main]
+py-version = "3.12"
+ignore = [".bluetooth-auto-switch"]
+ignore-patterns = ["test_.*\\.py", "smoke_test_.*\\.py"]
+
+[tool.pylint.format]
+max-line-length = 88
+
+[tool.pylint.messages_control]
+disable = [
+    "C0114",
+    "C0115",
+    "c0116",
+]
+
+[tool.pytest.ini_options]
+addopts = ["-ra", "-q"]
+testpaths = ["tests"]

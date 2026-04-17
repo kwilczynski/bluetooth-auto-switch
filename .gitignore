@@ -1,0 +1,11 @@
+.env
+.bluetooth-auto-switch
+.pytest_cache
+**/__pycache__
+*.py[cod]
+*.egg
+*.egg-info
+bin/
+build/
+dist/
+src/bluetooth_auto_switch/_version.py

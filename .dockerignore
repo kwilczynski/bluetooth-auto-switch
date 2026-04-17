@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.bluetooth-auto-switch
+.pytest_cache
+**/__pycache__
+*.py[cod]
+*.egg
+*.egg-info
+Dockerfile
+bin/
+build/
+contrib/
+dist/
+scripts/
+tests/
